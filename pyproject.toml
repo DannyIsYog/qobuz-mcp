@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qobuz-mcp"
+version = "0.1.0"
+description = "MCP server for the Qobuz music streaming service"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+keywords = ["mcp", "qobuz", "music", "streaming", "claude", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "mcp[cli]>=1.26.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/DannyIsYog/qobuz-mcp"
+Repository = "https://github.com/DannyIsYog/qobuz-mcp"
+"Bug Tracker" = "https://github.com/DannyIsYog/qobuz-mcp/issues"
+
+[project.scripts]
+qobuz-mcp = "qobuz_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qobuz_mcp"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "A", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[[tool.mypy.overrides]]
+# FastMCP's Context is Generic[ServerSessionT, LifespanContextT, RequestT]; fully
+# parameterising it in every tool signature adds noise without benefit.
+module = "qobuz_mcp.server"
+disable_error_code = ["type-arg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.15.4",
+]
