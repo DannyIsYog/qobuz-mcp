@@ -7,6 +7,7 @@ from typing import Any, Literal
 
 import httpx
 from mcp.server.fastmcp import Context, FastMCP
+from pydantic import ValidationError
 
 from qobuz_mcp.client import BASE_URL, QobuzClient
 from qobuz_mcp.config import get_settings
@@ -43,7 +44,15 @@ async def lifespan(server: FastMCP) -> AsyncIterator[dict[str, Any]]:
     Yields:
         A context dict with key "qobuz" holding the authenticated QobuzClient.
     """
-    settings = get_settings()
+    try:
+        settings = get_settings()
+    except ValidationError as exc:
+        missing = [e["loc"][0] for e in exc.errors() if e["type"] == "missing"]
+        env_vars = ", ".join(f"QOBUZ_{str(f).upper()}" for f in missing)
+        raise RuntimeError(
+            f"Missing required environment variables: {env_vars}. "
+            "Set them in your environment or in a .env file."
+        ) from exc
     async with httpx.AsyncClient(base_url=BASE_URL) as http:
         client = await QobuzClient.create(
             app_id=settings.app_id,
