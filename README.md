@@ -1,11 +1,18 @@
 # qobuz-mcp
 
+> **Disclaimer:** This is a personal research project and technical demo exploring MCP server development. It is **not authorized, endorsed, or affiliated with Qobuz** in any way, and is **not intended for production use**.
+>
+> The author contacted Qobuz to request authorisation. Their response was: *"Our API is not public. Access is granted only to professional partners as part of a commercial or technical integration. Due to our licensing agreements with major labels, we are not allowed to provide a public API or support open source integrations."*
+>
+> This repository is kept private and the PyPI package has been yanked accordingly. The code is preserved here for personal reference and learning only.
+
 Connect your [Qobuz](https://www.qobuz.com) account to Claude. Search music, manage playlists, browse your favorites, and get streaming URLs - all through conversation.
 
 ## Requirements
 
 - An active Qobuz paid subscription (email/password login - Google OAuth accounts are not supported)
 - [uv](https://github.com/astral-sh/uv) installed
+- A Qobuz app ID and app secret (obtainable through your own research)
 
 ## Installation
 
@@ -22,8 +29,8 @@ Add this to your Claude Desktop config file:
       "command": "uvx",
       "args": ["qobuz-mcp"],
       "env": {
-        "QOBUZ_APP_ID": "app_id",
-        "QOBUZ_APP_SECRET": "app_secret",
+        "QOBUZ_APP_ID": "your_app_id",
+        "QOBUZ_APP_SECRET": "your_app_secret",
         "QOBUZ_USERNAME": "your@email.com",
         "QOBUZ_PASSWORD": "your_password"
       }
@@ -33,8 +40,6 @@ Add this to your Claude Desktop config file:
 ```
 
 Restart Claude Desktop and you're ready to go.
-
-> **Note:** The `app_id` and `app_secret` above are extracted from Qobuz's own web player and are provided here for convenience. If they stop working, up-to-date values can be found in open-source clients such as [streamrip](https://github.com/nathom/streamrip).
 
 ## What you can do
 
